@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f7ff">
+<title>CEng Quest · IMechE Interview Prep</title>
+<style>
+:root{
+ --bg:#f5f7ff;--paper:#fff;--ink:#202943;--muted:#68738d;--line:#e5e9f3;
+ --navy:#26345b;--blue:#536dfe;--blue-soft:#eef0ff;--mint:#dff7ee;--mint-ink:#14765b;
+ --peach:#fff0e5;--peach-ink:#a85220;--lilac:#f2eaff;--lilac-ink:#7045a4;
+ --yellow:#fff6d9;--yellow-ink:#8b6811;--shadow:0 12px 32px rgba(40,53,100,.08)
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,textarea{font:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.shell{max-width:920px;margin:auto;padding:0 16px 52px}
+.top{padding:calc(16px + env(safe-area-inset-top)) 0 14px}
+.brandline{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.streak{font-size:12px;font-weight:700;color:var(--mint-ink);background:var(--mint);padding:6px 10px;border-radius:999px}
+.hero{padding:20px 20px 19px;border-radius:25px;background:linear-gradient(125deg,#29375f 0%,#4d60c7 62%,#7d78df 100%);color:#fff;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.hero:after{content:"⚙️";position:absolute;right:12px;bottom:-20px;font-size:104px;opacity:.13;transform:rotate(-18deg)}
+.hero h1{font-size:clamp(25px,6vw,34px);line-height:1.13;margin:5px 0 9px;max-width:620px;letter-spacing:-.03em}
+.hero p{margin:0;color:#e8eaff;font-size:14px;max-width:570px}
+.hero .eyebrow{font-size:11px;letter-spacing:.13em;font-weight:800;color:#d7dcff;text-transform:uppercase}
+.stats{display:flex;gap:9px;margin-top:17px;position:relative;z-index:1;flex-wrap:wrap}
+.stat{background:#ffffff20;border:1px solid #ffffff30;border-radius:13px;padding:8px 11px;min-width:82px}
+.stat b{display:block;font-size:18px;line-height:1.1}.stat span{font-size:10px;color:#e4e8ff}
+.searchrow{position:relative;margin:16px 0 12px}
+.searchrow input{width:100%;padding:14px 15px 14px 43px;border:1px solid var(--line);border-radius:15px;background:var(--paper);color:var(--ink);font-size:15px;box-shadow:0 4px 14px #27365a08;outline:none}
+.searchrow input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #536dfe20}
+.searchicon{position:absolute;left:15px;top:10px;font-size:19px;color:var(--muted)}
+.eyebrow2{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:23px 3px 9px}
+.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:22px 3px 10px}
+.sectionhead h2{font-size:21px;line-height:1.2;margin:0;letter-spacing:-.02em}
+.sectionhead p{font-size:12px;color:var(--muted);margin:3px 0 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.section-card{border:1px solid var(--line);border-radius:19px;background:var(--paper);padding:15px;text-align:left;color:var(--ink);box-shadow:0 5px 18px #27365a08;min-height:154px;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.section-card:active{transform:scale(.98)}
+.section-card .topline{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.emoji{width:39px;height:39px;border-radius:13px;display:grid;place-items:center;font-size:21px}
+.count{font-size:11px;color:var(--muted);font-weight:700}
+.section-card h3{font-size:16px;line-height:1.25;margin:0 0 5px}
+.section-card p{font-size:12px;line-height:1.4;color:var(--muted);margin:0 0 12px}
+.cardfoot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;font-size:11px;color:var(--blue);font-weight:800}
+.progress{height:5px;background:#edf0f7;border-radius:9px;overflow:hidden;margin-top:8px}.progress span{display:block;height:100%;background:var(--blue);border-radius:9px;width:0}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.pillbtn{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:8px 12px;font-size:12px;font-weight:700}
+.pillbtn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+.view{display:none}.view.active{display:block}
+.back{border:0;background:transparent;color:var(--blue);font-weight:800;padding:8px 0;margin:2px 0 10px;font-size:14px}
+.section-banner{border-radius:22px;padding:18px;background:var(--blue-soft);margin-bottom:15px}
+.section-banner .bigemoji{font-size:29px}.section-banner h2{font-size:23px;line-height:1.2;margin:5px 0}.section-banner p{font-size:13px;color:var(--muted);margin:0}
+.question-list{display:grid;gap:9px}
+.question-item{display:flex;align-items:center;gap:11px;width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:15px;background:var(--paper);text-align:left;color:var(--ink);box-shadow:0 3px 12px #27365a06}
+.qnum{width:29px;height:29px;flex:0 0 29px;border-radius:10px;background:var(--blue-soft);color:var(--blue);font-size:12px;font-weight:800;display:grid;place-items:center}
+.qtitle{flex:1;font-size:14px;font-weight:700;line-height:1.35}
+.qarrow{color:#9aa4b9;font-size:20px}
+.question-item.done .qnum{background:var(--mint);color:var(--mint-ink)}
+.question-item.done .qtitle:after{content:"  ✓";color:var(--mint-ink);font-size:12px}
+.detail-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px}
+.breadcrumb{font-size:12px;color:var(--muted)}
+.detail-card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:19px;box-shadow:var(--shadow)}
+.detail-label{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--blue);font-weight:900}
+.detail-card h2{font-size:22px;line-height:1.28;letter-spacing:-.02em;margin:8px 0 17px}
+.answerbox{border-top:1px solid var(--line);padding-top:15px}
+.answerbox h3{font-size:13px;margin:0 0 8px;color:var(--mint-ink)}
+.answerbox p{font-size:15px;line-height:1.7;margin:0;white-space:pre-line}
+.coach{margin-top:16px;padding:13px 14px;background:var(--yellow);border-radius:14px;color:#594719;font-size:13px}
+.coach b{display:block;margin-bottom:3px}
+.detail-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.action{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:11px;padding:9px 12px;font-size:12px;font-weight:750}
+.action.done{background:var(--mint);border-color:#c4ecdf;color:var(--mint-ink)}
+.notes{width:100%;min-height:95px;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:11px;background:#fbfcff;color:var(--ink);font-size:14px;margin-top:10px}
+.noteslabel{font-size:12px;font-weight:800;color:var(--muted);margin-top:18px;display:block}
+.detail-nav{display:flex;justify-content:space-between;gap:10px;margin:13px 0}
+.detail-nav button{flex:1;border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:11px;color:var(--blue);font-weight:800;font-size:12px}
+.empty{padding:30px 15px;text-align:center;color:var(--muted);background:var(--paper);border-radius:16px}
+.hint{font-size:12px;color:var(--muted);margin:10px 3px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:26px 8px 8px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{padding:26px 28px}.section-card{min-height:165px}}
+@media(max-width:370px){.shell{padding-left:12px;padding-right:12px}.grid{gap:8px}.section-card{padding:12px}.section-card h3{font-size:14px}.section-card p{font-size:11px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top">
+ <div class="brandline"><div class="brand">⚡ CEng Quest · Interview dojo</div><div class="streak">🛠️ One question at a time</div></div>
+</header>
+<section class="hero">
+ <div class="eyebrow">Your chartership training ground</div>
+ <h1>Ready to engineer<br>your best interview?</h1>
+ <p>Pick a section, open a question, and practise explaining the engineering behind your decisions. No hard hat required.</p>
+ <div class="stats"><div class="stat"><b id="totalCount">0</b><span>questions</span></div><div class="stat"><b id="doneCount">0</b><span>marked ready</span></div><div class="stat"><b id="progressPct">0%</b><span>prep progress</span></div></div>
+</section>
+<div class="searchrow"><span class="searchicon">⌕</span><input id="search" type="search" placeholder="Search: DPCV, CFD, heat balance…" aria-label="Search all questions"></div>
+<section id="homeView" class="view active">
+ <div class="sectionhead"><div><h2>Your interview map 🗺️</h2><p>Tap a section to open its question bank.</p></div></div>
+ <div id="sectionGrid" class="grid"></div>
+ <div class="toolbar"><button class="pillbtn primary" id="randomBtn">🎲 Surprise me with a question</button><button class="pillbtn" id="resetBtn">Reset progress</button></div>
+ <p class="hint">Tip: Search works across every section. Your notes and “Ready” ticks stay saved on this device/browser.</p>
+</section>
+<section id="sectionView" class="view">
+ <button class="back" id="backHome">← All sections</button>
+ <div id="sectionBanner" class="section-banner"></div>
+ <div class="sectionhead"><div><h2>Question bank</h2><p>Choose one to reveal your suggested answer.</p></div></div>
+ <div id="questionList" class="question-list"></div>
+</section>
+<section id="detailView" class="view">
+ <button class="back" id="backSection">← Back to questions</button>
+ <div class="detail-top"><span class="breadcrumb" id="crumb"></span><span class="count" id="detailIndex"></span></div>
+ <article class="detail-card">
+  <div class="detail-label">🎤 Interview prompt</div>
+  <h2 id="detailQuestion"></h2>
+  <div class="answerbox"><h3>💡 Suggested answer</h3><p id="detailAnswer"></p></div>
+  <div class="coach"><b>🧠 Coach's reminder</b>Use this as a speaking guide, not a script. Explain what you personally did, why you chose that approach, and what evidence supports your result.</div>
+  <div class="detail-actions"><button class="action" id="copyBtn">📋 Copy answer</button><button class="action" id="readyBtn">✓ I can answer this</button></div>
+  <label class="noteslabel" for="noteBox">📝 My own notes / figures / evidence</label>
+  <textarea id="noteBox" class="notes" placeholder="Add your actual project values, calculation steps, drawing references or a better way to explain it…"></textarea>
+ </article>
+ <div class="detail-nav"><button id="prevBtn">← Previous</button><button id="nextBtn">Next question →</button></div>
+</section>
+<section id="searchView" class="view">
+ <button class="back" id="searchBack">← Back to sections</button>
+ <div class="sectionhead"><div><h2>Search results 🔎</h2><p id="searchCount"></p></div></div>
+ <div id="searchResults" class="question-list"></div>
+</section>
+<footer>Built around your IMechE examples. Verify technical values, standards, valve settings and your personal role against the project records before the interview.</footer>
+</div>
+<script>
+const sections = [
+{ id:"A1", title:"A1 · Engineering knowledge — condensate insulation", desc:"JCR residential project: reducing insulation thickness while preventing surface condensation.", qs:[
+["How would you explain the engineering problem in the JCR project?","The tender drawing specified 25 mm insulation for a condensate drain pipe, but the available E&M space conflicted with the bulkhead and minimum headroom. I was asked to determine whether a thinner insulation thickness could still prevent surface condensation. I assessed the heat-transfer conditions and used a recognised calculation method to justify a practical design change."],
+["Why did you use BS EN ISO 12241?","I referred to BS EN ISO 12241 to assess the insulation thickness required to keep the outer surface temperature above the surrounding-air dew point. I used the project design conditions and the insulation manufacturer's thermal conductivity data, then applied the relevant method and chart in the standard. I would explain why the method was applicable and how its assumptions matched the project conditions."],
+["What is the basic heat-transfer principle behind the calculation?","At steady state, the heat conducted through the cylindrical insulation equals the heat transferred from the outer surface to the surrounding air by convection and radiation. The condensation-prevention criterion is that the insulation outer-surface temperature remains above the dew-point temperature, preferably with an appropriate margin. The calculation combines Fourier's law of conduction with Newton's law of cooling."],
+["Why not simply follow the BEC method?","BEC is the normal reference I use for insulation design. In this case, the space constraint prompted me to investigate whether another recognised method could demonstrate that a thinner insulation thickness still met the condensation-prevention objective. I would not claim that an alternative standard automatically overrides statutory or project requirements. I would confirm the applicable compliance basis, compare assumptions and submit the technical justification for consultant acceptance."],
+["What assumptions and inputs did you use?","The project calculation used 35°C ambient dry-bulb temperature, 80% relative humidity, 15°C condensate temperature and a nominal 32 mm pipe diameter. The insulation thermal conductivity and external surface heat-transfer coefficient were also inputs. I would be ready to explain the source and suitability of each value, including ambient conditions, surface coefficient, pipe outside diameter and manufacturer's data."],
+["What technical details should you double-check before the interview?","Check the dew-point value at 35°C and 80% RH; confirm the insulation conductivity is consistent throughout the calculation (the draft showed 0.035 and 0.033 W/mK); confirm whether 32 mm is the actual pipe outside diameter; and check the surface heat-transfer assumptions, vapour sealing, joints and design margin. Do not present inconsistent figures as final verified values."],
+["Was this CEng-level engineering or a routine calculation?","The heat-transfer calculation itself is a standard engineering task. The judgement was recognising that the tender solution created a real spatial conflict, investigating a technically recognised alternative, checking whether the condensation-prevention requirement could still be met, and presenting evidence that allowed the consultant to accept a design change. I should focus on that decision-making rather than claiming the calculation was novel."]
+]},
+{ id:"A2", title:"A2 · Engineering analysis — outdoor-unit overheating", desc:"Kai Tak residential project: CFD assessment, equipment options and platform redesign.", qs:[
+["What was the overheating problem?","Multiple split-type outdoor units were arranged in double-deck configurations on restricted AC platforms, repeated over many floors. Close spacing and the vertical arrangement created a risk that hot condenser discharge air would recirculate into neighbouring units' air intakes. This could raise condensing temperatures and cause the units to approach or exceed their manufacturer's operating limits."],
+["Why did you recommend CFD?","The airflow involved multiple heat sources, adjacent units, platform geometry, building orientation, solar exposure and ambient wind. A simple clearance check could not adequately show the combined airflow and temperature distribution. CFD allowed us to investigate recirculation and identify critical locations under the modelled conditions."],
+["What boundary conditions did you use?","The project assessment used an outdoor temperature of about 32°C based on Hong Kong Observatory 1991–2020 summer climatological information, a low wind-speed assumption of 1 m/s, the actual building orientation and solar exposure, and 100% simultaneous unit operation. I should explain the source and rationale for each assumption and acknowledge that 1 m/s was a modelling assumption, not necessarily the Observatory's average wind speed at the building."],
+["Why did the simulation identify 20/F as critical?","The critical floor is determined by the combined geometry and airflow in the model, not simply by assuming the highest floor is hottest. I would use the CFD temperature contours and velocity vectors to explain why the predicted recirculation or intake-air temperature was worst at that location."],
+["What is the mechanism of outdoor-unit overheating?","An outdoor unit rejects heat from the refrigerant to ambient air. If its hot discharge air is drawn back into its condenser intake, the entering-air temperature rises. This reduces heat-rejection capability and can increase condensing pressure and compressor operating temperature, potentially causing protective shutdown. I should distinguish the manufacturer's maximum operating ambient temperature from a specific protective cut-out threshold."],
+["What solutions did you compare?","One option was replacing the split systems with VRF/VRV equipment. Depending on the selected model, this could offer a wider operating envelope, higher capacity per outdoor unit and potentially better part-load efficiency, but at significantly higher cost. It could also make future conversion back to individual split units difficult and might require additional refrigerant pipe routes and wall penetrations. The other option was retaining split units but changing the platform layout to single-deck and distributing units across different elevations or faces to improve airflow and reduce hot-air recirculation."],
+["Why did you favour changing the platform layout?","The revised split-unit arrangement addressed the airflow problem without the higher equipment cost of replacing the system or the potential need for additional penetrations through the external reinforced-concrete wall. The revised arrangement was then assessed by CFD. I should state this as my recommendation only if I personally made it; otherwise distinguish my technical recommendation from the final project decision."],
+["How would you design an AC platform or determine outdoor-unit installation space?","My starting point is the manufacturer's installation manual and technical data sheet. I check the recommended clearances around air intakes and discharges, as well as access for installation, servicing and component replacement. I then review the overall arrangement, including adjacent units, nearby walls, obstructions, airflow direction and potential hot-air recirculation. If site constraints prevent the recommended clearances, I consult the supplier or manufacturer for an acceptable alternative. Where the combined airflow is complex and cannot be adequately demonstrated by a simple clearance check, I consider CFD to assess airflow and temperature distribution."],
+["What CFD limitations or checks should you discuss?","Be prepared to explain the geometry, mesh, boundary conditions, heat rejection rates, fan representation, wind direction, solar loads, buoyancy treatment and sensitivity checks. If performed, explain mesh-independence checks and validation. Do not claim checks that were not actually undertaken. CFD is a predictive model, so conclusions depend on input quality and assumptions."],
+["How would you explain the VRF/VRV comparison carefully?","Performance is manufacturer- and model-dependent. I would compare published operating limits, capacity at the design ambient condition, COP or part-load efficiency at equivalent conditions, capital cost, pipework, maintainability and future flexibility. I would not claim VRF always has a higher COP or a higher cut-out temperature without supporting manufacturer data."]
+]},
+{ id:"B1", title:"B1 · Identify and define the problem — 11 SKIES", desc:"Staged commissioning of chilled-water systems with temporary shop bypasses.", qs:[
+["What was your responsibility in the 11 SKIES project?","I was tasked with developing the commissioning plan for a chilled-water system serving areas at different stages of completion: completed public-area AHUs, completed public-toilet FCUs and unfinished tenant shops."],
+["What was the hydraulic problem?","The temporary bypass pipes at the ends of the shop circuits offered a low-resistance flow path. They therefore diverted a disproportionate share of the available pump flow into the shop zone, reducing the flow available to the completed public circuits."],
+["Why would removing the bypass pipes later affect the balance?","Removing a bypass changes the hydraulic resistance and flow paths of the shop circuits. The flow distribution established during the temporary construction condition may therefore change when tenant FCUs and associated pipework are installed. That could alter differential pressures and flows in the shared distribution system."],
+["Why was commissioning difficult in the unfinished shops?","The shops did not yet have their walls or glazing, so the eventual enclosed space conditions did not exist. The open areas could have different heat gains and air exchange from the completed condition, making room temperature a poor indicator of whether each coil was delivering its design capacity."],
+["How did you identify the problem?","Explain the actual evidence you used: hydraulic calculations, review of circuit resistance and design flows, site observations, commissioning measurements or discussions with the contractor and consultant. Be clear about what you calculated and what you observed."]
+]},
+{ id:"B2", title:"B2 · Develop and evaluate solutions — DPCV arrangement", desc:"Comparing rebalancing, throttling bypasses and controlling the shop sub-main.", qs:[
+["What three options did you consider?","First, rebalance after each tenant installation. Second, throttle the temporary shop bypasses. Third, control the shop-zone hydraulics so the public circuits could be balanced without being repeatedly affected by tenant fit-out changes."],
+["Why did you reject repeated rebalancing?","It would require repeated commissioning visits, add cost and programme pressure, and could disturb the previously balanced public circuits each time tenant works changed the shop circuits."],
+["Why was throttling the temporary bypasses not robust?","It would only compensate for the temporary hydraulic arrangement. When tenants removed bypasses and connected their equipment, the circuit resistance would change again and the original throttling adjustment might no longer be appropriate."],
+["Describe your DPCV arrangement.","The DPCV was installed on the shop sub-main return. Its sensing connections were connected across the shop sub-main supply and return, so it sensed the differential pressure across that sub-main. A master double regulating valve was installed on the shop supply and adjusted to the shop zone's total design flow."],
+["How does the DPCV work in this arrangement?","It modulates its return-side valve position to maintain the differential pressure measured by its sensing connections, within its operating range. If sensed differential pressure rises above the setpoint, it closes further; if it falls below the setpoint, it opens further. The actual response and available authority depend on the selected valve and system conditions."],
+["What does the master double regulating valve do?","It is adjusted to set or limit the shop sub-main's total design flow under the commissioning condition. It does not independently maintain differential pressure. The DPCV controls the differential pressure across the shop sub-main, while the DRV provides the balancing restriction and design-flow setting."],
+["How did you calculate the DPCV setpoint?","Explain the future index circuit at design flow and the pressure losses through the relevant pipework, fittings, FCU coil and control valve, as applicable. The setpoint should correspond to the differential pressure required across the actual points sensed by the DPCV. Bring the worked calculation and valve selection data. Make sure the calculation boundary matches the sensing-point locations."],
+["Does the DPCV guarantee constant shop flow?","No. A DPCV maintains a controlled differential pressure across its sensing points within its operating range; it does not guarantee a fixed total flow regardless of how tenant branch resistance changes. The master DRV setting, tenant control valves, branch configurations and available system differential pressure all affect actual flow. Explain the behaviour using the actual schematic."],
+["What happens if available differential pressure is below the DPCV setpoint?","The DPCV cannot create pressure. It will tend to open fully, but if the system cannot provide the required differential pressure, the controlled circuit may be under-supplied and design flow may not be achieved."],
+["Why is this not necessarily complete hydraulic separation?","The shop and public circuits remain connected to common distribution headers. The arrangement provides differential-pressure and flow control of the shop sub-main; it is not the same as physical separation by a heat exchanger or a completely independent circuit. Describe it as hydraulic control or decoupling only to the extent supported by the actual design."],
+["Why not use pressure-independent control valves or a separate pump?","Explain whether these alternatives were actually considered. If not, do not claim a formal comparison. You can say the selected DPCV/DRV arrangement addressed the identified problem using the available system architecture and avoided adding a separate pumping arrangement, if that is factually correct."]
+]},
+{ id:"B3", title:"B3 · Implement and evaluate — commissioning verification", desc:"Water balancing and air-side / water-side heat-balance checks.", qs:[
+["How did you implement the commissioning arrangement?","I set the DPCV to its calculated differential-pressure setpoint and adjusted the master DRV to the shop zone's design flow. I then balanced the completed public circuits and recorded the final settings and measurements. Be ready to explain the actual sequence and how the valve settings were secured."],
+["How did you verify that the public circuits remained balanced?","Describe the actual follow-up checks after tenant works and bypass removal. Distinguish between the design intention that the DPCV arrangement would reduce interaction and measured evidence that the public circuit flows remained within the required tolerances."],
+["How did you verify coil cooling capacity?","I used an air-side and water-side heat balance. On the air side, the cooling rate is the air mass flow multiplied by the difference between entering and leaving air enthalpy. On the water side, the heat absorbed is the water mass flow multiplied by water specific heat and the water temperature rise across the coil."],
+["What is the air-side heat-balance equation?","Q_air = m_dot_air × (h_entering − h_leaving). The enthalpy difference includes both sensible and latent cooling. You need a reliable air mass-flow rate and entering/leaving air temperature and humidity measurements to determine the enthalpies."],
+["What is the water-side heat-balance equation?","Q_water = m_dot_water × cp × (T_return − T_supply). You need the water mass-flow rate, the specific heat capacity of water and the temperature difference across the coil. Use consistent units."],
+["Why did you use both sides?","They provide two independent estimates of the heat transferred across the coil. Agreement within the specified tolerance gives confidence in the measurements and the calculated coil performance."],
+["How did you calculate the 10% difference?","Use the exact tender acceptance definition and identify the denominator. A possible comparison is absolute difference between air-side and water-side heat rates divided by the water-side heat rate, multiplied by 100%. Do not assume this is the contractual definition; check the tender clause."],
+["What could cause the two heat rates to differ?","Instrument accuracy or calibration, unstable operation, incorrect airflow measurement, heat gain or loss through casings and pipework, sensor placement, incomplete mixing, condensate effects and errors in air humidity or enthalpy calculations."],
+["Why was room temperature not enough?","Room temperature is affected by cooling output, space heat gain, infiltration and air exchange. The unfinished open shop areas were not representative of the eventual enclosed condition. A unit operating at full output does not necessarily prove that it is delivering its rated cooling capacity; direct heat-transfer measurements are more useful."],
+["What does the 1,000-ton chiller detail mean?","Clarify whether this was a 1,000 refrigeration-ton (RT) chiller and distinguish chiller plant capacity from actual system load and installed terminal-unit capacity. Explain the measured operating condition rather than implying that chiller nameplate capacity proves each coil's output."]
+]},
+{ id:"C1", title:"C1 · Project and commercial management", desc:"Planning milestones, critical path, approvals and variations.", qs:[
+["How did you negotiate and agree project milestones with the main contractor?","I broke the subcontract works into activities and estimated durations based on quantities, available resources and installation sequence. I identified critical long-lead equipment, such as chillers, and highlighted procurement and approval dates to the main contractor. I then aligned the subcontract programme with the master programme and discussed the interfaces and constraints so the agreed milestones were realistic."],
+["How did you manage the critical path to OP and CC?","I used the agreed project programme and identified the activities and approvals that could affect the Occupation Permit and Certificate of Compliance milestones. I monitored progress against those activities, raised potential delays early and coordinated recovery actions with the main contractor and relevant parties. Be ready to identify a real example and explain your own contribution."],
+["What would you do if a consultant delayed material-submission approval?","I would track the submission status and required approval date, raise the issue at regular progress meetings and follow up with the consultant. I would explain the effect of the outstanding approval on procurement, delivery and installation, and identify whether resequencing or other mitigation was possible. I would keep a clear record of submissions, responses and programme impact."],
+["How did you assess a variation's time and cost implications?","I would establish the scope difference against the contract, identify additional or omitted materials and labour, assess access and productivity effects, and consider procurement lead times and programme logic. I would quantify the cost using contract rates where applicable or build up a reasonable rate, then assess any effect on critical activities and completion milestones. Keep the evidence and assumptions transparent."],
+["How did you avoid disputes with the client or consultant?","I raised technical and programme concerns early, explained the practical and contractual implications, proposed workable solutions and kept written records of decisions and agreed actions. The aim was to resolve issues before they affected work on site or became claims."]
+]},
+{ id:"C2", title:"C2 · Resource and programme management", desc:"Blue Pool Road project: HK$10 million subcontract budget and site team coordination.", qs:[
+["How did you manage the HK$10 million subcontract budget?","I created an Excel cost-monitoring file based on the contract bill-of-quantities structure and separated costs into relevant material and labour categories. I tracked commitments and actual costs, checked variations before approval and verified completed work on site before certifying payment. Be ready to explain how you tracked forecast final cost against the budget."],
+["How did you verify work done before certifying payment?","I checked the claimed quantities and progress against actual site installation and supporting records. I only certified the value of work that had been completed and could be verified, and I checked that variations had the appropriate approval."],
+["How did you manage the site team?","The project team involved site supervisors, an assistant engineer and approximately eight to ten workers, with coordination required with the main contractor and consultant. I asked the relevant companies to assign site supervisors to report daily progress and held weekly supervision meetings to review work fronts, constraints and upcoming activities."],
+["How did you monitor the programme?","I used a weekly Gantt chart in Microsoft Project to compare planned and actual progress, identify slippage and coordinate corrective actions. I paid particular attention to builder's-work interfaces because delays to openings, plinths or access could affect M&E installation and testing."],
+["What would you do if builder's work delayed your installation?","I would identify the affected activities and their effect on the critical path, document the constraint, notify the responsible party and agree a recovery or resequencing plan. I would avoid deploying labour to work fronts that were not ready and monitor the revised actions at the next coordination meeting."]
+]},
+{ id:"D1", title:"D1 · Effective communication", desc:"Explaining technical matters and ensuring submission quality.", qs:[
+["How do you explain a complicated technical issue to someone without an engineering background?","I use clear drawings or sketches to show the issue, supported by reference photographs where useful. I explain the practical impact and available options in plain language, then confirm that the other party understands the decision required."],
+["How do you ensure your technical submissions are accurate?","I compare the current submission against the project specification, contract drawings and relevant approved information. I also refer to similar accepted submissions where appropriate, but I do not assume an earlier project's solution automatically applies. I check equipment data, schedules, calculations, drawing coordination and revision status before submission."],
+["How do you communicate disagreement with a consultant?","I explain the technical basis using calculations, standards, drawings or manufacturer information, and describe the implications of the alternatives. I listen to the consultant's concerns, clarify any differences in assumptions and record the agreed resolution."]
+]}
+];
+const palette=[
+ {emoji:"🧠",bg:"#eef0ff",ink:"#536dfe",name:"Engineering knowledge"},
+ {emoji:"🌬️",bg:"#e5f5ff",ink:"#2475a8",name:"Engineering analysis"},
+ {emoji:"🧭",bg:"#e4f7f0",ink:"#188064",name:"Problem definition"},
+ {emoji:"🔧",bg:"#fff0e5",ink:"#b65a25",name:"Solutions & judgement"},
+ {emoji:"🧪",bg:"#f2eaff",ink:"#8053b2",name:"Implementation"},
+ {emoji:"📅",bg:"#fff6d9",ink:"#987314",name:"Project management"},
+ {emoji:"💼",bg:"#eaf2ff",ink:"#3867a8",name:"Resources & programme"},
+ {emoji:"💬",bg:"#ffeaf1",ink:"#b44b75",name:"Communication"}
+];
+let currentSection=null,currentQuestion=0,returnToSearch=false;
+const $=id=>document.getElementById(id);
+const key=(sid,i)=>"ceng-ready-"+sid+"-"+i;
+const noteKey=(sid,i)=>"ceng-note-"+sid+"-"+i;
+const total=sections.reduce((n,s)=>n+s.qs.length,0);
+function isReady(s,i){return localStorage.getItem(key(s.id,i))==="1"}
+function countReady(){return sections.reduce((n,s)=>n+s.qs.filter((q,i)=>isReady(s,i)).length,0)}
+function updateStats(){$("totalCount").textContent=total;$("doneCount").textContent=countReady();$("progressPct").textContent=Math.round(countReady()/total*100)+"%"}
+function show(id){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));$(id).classList.add("active");window.scrollTo({top:0,behavior:"smooth"})}
+function sectionColor(index){return palette[index%palette.length]}
+function renderHome(){
+ const grid=$("sectionGrid");grid.innerHTML="";
+ sections.forEach((s,index)=>{const c=sectionColor(index),done=s.qs.filter((q,i)=>isReady(s,i)).length;
+ const b=document.createElement("button");b.className="section-card";b.innerHTML=`<div class="topline"><span class="emoji" style="background:${c.bg}">${c.emoji}</span><span class="count">${done}/${s.qs.length} ready</span></div><h3>${escapeHTML(s.title)}</h3><p>${escapeHTML(s.desc)}</p><div class="cardfoot"><span>Open question bank</span><span>→</span></div><div class="progress"><span style="width:${done/s.qs.length*100}%"></span></div>`;
+ b.onclick=()=>openSection(s.id);grid.appendChild(b)});
+ updateStats();
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function openSection(id){currentSection=sections.find(s=>s.id===id);if(!currentSection)return;
+ const idx=sections.indexOf(currentSection),c=sectionColor(idx);
+ $("sectionBanner").style.background=c.bg;
+ $("sectionBanner").innerHTML=`<div class="bigemoji">${c.emoji}</div><h2>${escapeHTML(currentSection.title)}</h2><p>${escapeHTML(currentSection.desc)}</p>`;
+ const list=$("questionList");list.innerHTML="";
+ currentSection.qs.forEach((q,i)=>{const b=document.createElement("button");b.className="question-item"+(isReady(currentSection,i)?" done":"");b.innerHTML=`<span class="qnum">${i+1}</span><span class="qtitle">${escapeHTML(q[0])}</span><span class="qarrow">›</span>`;b.onclick=()=>openQuestion(i);list.appendChild(b)});
+ $("backSection").textContent="← Back to "+currentSection.id+" questions";show("sectionView");
+}
+function openQuestion(i){currentQuestion=i;renderQuestion();show("detailView")}
+function renderQuestion(){
+ const s=currentSection,q=s.qs[currentQuestion];
+ $("crumb").textContent=s.id+"  /  "+s.title.split("·").slice(1).join("·").trim();
+ $("detailIndex").textContent=`Question ${currentQuestion+1} of ${s.qs.length}`;
+ $("detailQuestion").textContent=q[0];$("detailAnswer").textContent=q[1];
+ $("noteBox").value=localStorage.getItem(noteKey(s.id,currentQuestion))||"";
+ const ready=isReady(s,currentQuestion);$("readyBtn").classList.toggle("done",ready);$("readyBtn").textContent=ready?"✓ Marked ready":"✓ I can answer this";
+ $("prevBtn").disabled=currentQuestion===0;$("nextBtn").disabled=currentQuestion===s.qs.length-1;
+ $("prevBtn").style.opacity=currentQuestion===0?".4":"1";$("nextBtn").style.opacity=currentQuestion===s.qs.length-1?".4":"1";
+}
+$("noteBox").addEventListener("input",()=>{if(currentSection)localStorage.setItem(noteKey(currentSection.id,currentQuestion),$("noteBox").value)});
+$("readyBtn").onclick=()=>{const k=key(currentSection.id,currentQuestion);localStorage.setItem(k,isReady(currentSection,currentQuestion)?"0":"1");renderQuestion();renderHome()};
+$("copyBtn").onclick=async()=>{const q=currentSection.qs[currentQuestion];try{await navigator.clipboard.writeText(q[0]+"\n\n"+q[1]);$("copyBtn").textContent="✓ Copied"}catch(e){$("copyBtn").textContent="Copy unavailable"}};
+$("prevBtn").onclick=()=>{if(currentQuestion>0){currentQuestion--;renderQuestion();window.scrollTo({top:0,behavior:"smooth"})}};
+$("nextBtn").onclick=()=>{if(currentQuestion<currentSection.qs.length-1){currentQuestion++;renderQuestion();window.scrollTo({top:0,behavior:"smooth"})}};
+$("backHome").onclick=()=>{renderHome();show("homeView")};
+$("backSection").onclick=()=>{openSection(currentSection.id)};
+function allResults(term){const out=[];sections.forEach(s=>s.qs.forEach((q,i)=>{if((s.title+" "+s.desc+" "+q.join(" ")).toLowerCase().includes(term))out.push({s,i,q})}));return out}
+function runSearch(){
+ const term=$("search").value.trim().toLowerCase();if(!term){show("homeView");return}
+ const results=allResults(term);$("searchCount").textContent=`${results.length} matching question${results.length===1?"":"s"}`;
+ const list=$("searchResults");list.innerHTML="";
+ if(!results.length){list.innerHTML='<div class="empty">No matches yet. Try a shorter keyword, like “valve”, “CFD” or “budget”.</div>'}
+ results.forEach(r=>{const b=document.createElement("button");b.className="question-item"+(isReady(r.s,r.i)?" done":"");b.innerHTML=`<span class="qnum">${r.s.id}</span><span class="qtitle"><small style="display:block;color:#7a849a;font-weight:600;margin-bottom:3px">${escapeHTML(r.s.title)}</small>${escapeHTML(r.q[0])}</span><span class="qarrow">›</span>`;b.onclick=()=>{currentSection=r.s;openQuestion(r.i)};list.appendChild(b)});
+ show("searchView");
+}
+let searchTimer;$("search").addEventListener("input",()=>{clearTimeout(searchTimer);searchTimer=setTimeout(runSearch,120)});
+$("search").addEventListener("keydown",e=>{if(e.key==="Enter")runSearch()});
+$("searchBack").onclick=()=>{$("search").value="";show("homeView")};
+$("randomBtn").onclick=()=>{const s=sections[Math.floor(Math.random()*sections.length)];currentSection=s;openQuestion(Math.floor(Math.random()*s.qs.length))};
+$("resetBtn").onclick=()=>{if(confirm("Clear all Ready ticks? Your personal notes will be kept.")){sections.forEach(s=>s.qs.forEach((q,i)=>localStorage.removeItem(key(s.id,i))));renderHome()}};
+renderHome();
+</script>
+</body>
+</html>
